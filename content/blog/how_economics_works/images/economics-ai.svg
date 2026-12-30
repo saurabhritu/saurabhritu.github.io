@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <filter id="paperNoise" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="19" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feComponentTransfer in="mono" result="softNoise">
+        <feFuncA type="table" tableValues="0 0.03"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="softNoise" mode="multiply"/>
+    </filter>
+
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="var(--grid)" stroke-width="1"/>
+    </pattern>
+
+    <style>
+      :root {
+        --bg: #F7F4EE;
+        --panel: #F1ECE2;
+        --ink: #161616;
+        --muted: #5F5A53;
+        --accent: #C43B14;
+        --accent-soft: #C43B14;
+        --grid: rgba(22, 22, 22, 0.055);
+        --hair: rgba(22, 22, 22, 0.22);
+        --noise-opacity: 0.85;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131313;
+          --panel: #1B1A19;
+          --ink: #F3EFE7;
+          --muted: #A9A39A;
+          --accent: #F05A30;
+          --accent-soft: #F08C30;
+          --grid: rgba(243, 239, 231, 0.06);
+          --hair: rgba(243, 239, 231, 0.25);
+          --noise-opacity: 0.18;
+        }
+      }
+
+      .bg { fill: var(--bg); }
+      .panel { fill: var(--panel); }
+      .ink { fill: var(--ink); }
+      .muted { fill: var(--muted); }
+      .accent { fill: var(--accent); }
+      .accent2 { fill: var(--accent-soft); }
+      .stroke-ink { stroke: var(--ink); }
+      .stroke-accent { stroke: var(--accent); }
+      .stroke-muted { stroke: var(--muted); }
+      .stroke-hair { stroke: var(--hair); }
+      .noiseLayer { opacity: var(--noise-opacity); }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: 'PT Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .italic { font-style: italic; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect class="noiseLayer" width="1600" height="900" filter="url(#paperNoise)"/>
+
+  <!-- top label -->
+  <rect class="accent" x="96" y="137" width="12" height="12"/>
+  <text x="124" y="150" class="mono ink" font-size="21" letter-spacing="3">STACKSR / ECONOMICS IN THE AI ERA</text>
+  <text x="1504" y="150" class="mono muted" font-size="19" letter-spacing="2" text-anchor="end">SCARCITY → CHOICE → CONSEQUENCES</text>
+
+  <!-- left: headline -->
+  <text x="92" y="300" class="serif ink" font-size="116" font-weight="700" letter-spacing="-3">Economics</text>
+  <text x="94" y="386" class="serif italic accent" font-size="82" letter-spacing="-1">in the AI era</text>
+  <path class="stroke-accent" d="M96 426 H286" stroke-width="3"/>
+  <text x="96" y="474" class="mono ink" font-size="24" letter-spacing="1">SCARCITY · CHOICE · INCENTIVES</text>
+  <text x="96" y="508" class="mono muted" font-size="22" letter-spacing="1">MARKETS · INSTITUTIONS · POWER</text>
+
+  <text x="96" y="588" class="serif italic muted" font-size="25">“AI is spreading faster and is more context-specific</text>
+  <text x="96" y="622" class="serif italic muted" font-size="25">than earlier general-purpose technologies.”</text>
+  <text x="96" y="652" class="mono muted" font-size="15" letter-spacing="0.5">— WORLD BANK, WORLD DEVELOPMENT REPORT 2026</text>
+
+  <!-- accent bracket linking left to right -->
+  <path class="stroke-hair" d="M760 226 V672" stroke-width="1.5"/>
+  <path class="stroke-accent" d="M748 440 H772 M760 428 V452" stroke-width="2"/>
+
+  <!-- right: supply & demand panel -->
+  <rect class="panel stroke-hair" x="828" y="190" width="676" height="490" rx="10" stroke-width="1.5"/>
+  <text x="866" y="236" class="mono ink" font-size="20" letter-spacing="2">SUPPLY, DEMAND &amp; THE AI SHOCK</text>
+  <text x="866" y="264" class="mono muted" font-size="17" letter-spacing="1">A THOUGHT EXPERIMENT, NOT A FORECAST</text>
+
+  <!-- axes -->
+  <path class="stroke-ink" d="M920 318 V616 H1438" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="stroke-ink" d="M912 326 L920 310 L928 326" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="stroke-ink" d="M1430 608 L1446 616 L1430 624" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="906" y="302" class="mono muted" font-size="16" letter-spacing="1">PRICE</text>
+  <text x="1182" y="642" class="mono muted" font-size="16" letter-spacing="1" text-anchor="middle">QUANTITY</text>
+
+  <!-- grid lines inside chart -->
+  <path class="stroke-hair" d="M920 420 H1410 M920 510 H1410 M1080 320 V600 M1240 320 V600 M1380 320 V600" stroke-width="1" stroke-dasharray="3 7"/>
+
+  <!-- equilibrium guide -->
+  <path class="stroke-hair" d="M1118 448 H920 M1118 448 V612" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <path class="stroke-hair" d="M1202 488 H920 M1202 488 V612" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+  <!-- demand -->
+  <path stroke="var(--ink)" d="M968 352 C1070 398, 1240 500, 1398 578" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="1410" y="578" class="mono ink" font-size="21">D</text>
+
+  <!-- supply 1 -->
+  <path stroke="var(--ink)" d="M960 582 C1080 532, 1230 428, 1366 352" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="1374" y="344" class="mono ink" font-size="21">S₁</text>
+
+  <!-- supply 2 shifted: AI lowers cost of cognition -->
+  <path d="M1016 606 C1138 558, 1282 464, 1410 392" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <text x="1420" y="386" class="mono accent" font-size="21">S₂</text>
+  <path class="stroke-accent" d="M1322 462 C1342 446, 1358 432, 1372 418" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="stroke-accent" d="M1356 416 L1376 412 L1370 432" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1378" y="486" class="mono accent" font-size="16" letter-spacing="1" text-anchor="middle">AI SHIFT</text>
+
+  <!-- equilibrium points -->
+  <circle class="ink" cx="1118" cy="448" r="7"/>
+  <circle class="bg" cx="1118" cy="448" r="3"/>
+  <circle class="accent" cx="1202" cy="488" r="8"/>
+  <circle class="bg" cx="1202" cy="488" r="3"/>
+
+  <!-- chart footnote -->
+  <path class="stroke-hair" d="M866 652 H1466" stroke-width="1"/>
+  <text x="866" y="669" class="mono muted" font-size="15">CHEAPER COGNITION SHIFTS SUPPLY. WHO CAPTURES THE GAIN?</text>
+
+  <!-- bottom band: four lenses -->
+  <path class="stroke-hair" d="M96 724 H1504" stroke-width="1.5"/>
+  <text x="96" y="756" class="mono accent" font-size="18" letter-spacing="2">01</text>
+  <text x="136" y="756" class="mono ink" font-size="19" letter-spacing="1.5">SCARCITY</text>
+  <text x="136" y="780" class="mono muted" font-size="16">What is limited?</text>
+
+  <text x="470" y="756" class="mono accent" font-size="18" letter-spacing="2">02</text>
+  <text x="510" y="756" class="mono ink" font-size="19" letter-spacing="1.5">CHOICE</text>
+  <text x="510" y="780" class="mono muted" font-size="16">What do we trade off?</text>
+
+  <text x="842" y="756" class="mono accent" font-size="18" letter-spacing="2">03</text>
+  <text x="882" y="756" class="mono ink" font-size="19" letter-spacing="1.5">INCENTIVES</text>
+  <text x="882" y="780" class="mono muted" font-size="16">How do people respond?</text>
+
+  <text x="1218" y="756" class="mono accent" font-size="18" letter-spacing="2">04</text>
+  <text x="1258" y="756" class="mono ink" font-size="19" letter-spacing="1.5">INSTITUTIONS</text>
+  <text x="1258" y="780" class="mono muted" font-size="16">Who bears the risk?</text>
+</svg>
